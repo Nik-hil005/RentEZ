@@ -15,17 +15,19 @@ def send_absence_email_for_room_attendance(sender, instance, created, **kwargs):
     """
     try:
         # Only send email for absent students and new records
-        if created and not instance.is_present:  # Assuming is_present field exists
+        if created and getattr(instance, 'status', '') == 'absent':
             student = instance.student
+            student_name = getattr(student, 'full_name', getattr(student, 'name', 'Student'))
             
             # Check if absence email is enabled
-            if settings.HOSTELLO_EMAIL_SETTINGS.get('SEND_ABSENCE_EMAIL', False):
+            email_settings = getattr(settings, 'HOSTELLO_EMAIL_SETTINGS', getattr(settings, 'RENTEZ_EMAIL_SETTINGS', {}))
+            if email_settings.get('SEND_ABSENCE_EMAIL', False):
                 result = send_absence_notification_to_guardian(student, instance)
                 
                 if result:
-                    logger.info(f"Room absence email sent for {student.name}")
+                    logger.info(f"Room absence email sent for {student_name}")
                 else:
-                    logger.warning(f"Failed to send room absence email for {student.name}")
+                    logger.warning(f"Failed to send room absence email for {student_name}")
             else:
                 logger.info("Absence email notifications are disabled in settings")
                 
@@ -39,17 +41,19 @@ def send_absence_email_for_mess_attendance(sender, instance, created, **kwargs):
     """
     try:
         # Only send email for absent students and new records
-        if created and not instance.is_present:  # Assuming is_present field exists
+        if created and getattr(instance, 'status', '') == 'absent':
             student = instance.student
+            student_name = getattr(student, 'full_name', getattr(student, 'name', 'Student'))
             
             # Check if absence email is enabled
-            if settings.HOSTELLO_EMAIL_SETTINGS.get('SEND_ABSENCE_EMAIL', False):
+            email_settings = getattr(settings, 'HOSTELLO_EMAIL_SETTINGS', getattr(settings, 'RENTEZ_EMAIL_SETTINGS', {}))
+            if email_settings.get('SEND_ABSENCE_EMAIL', False):
                 result = send_absence_notification_to_guardian(student, instance)
                 
                 if result:
-                    logger.info(f"Mess absence email sent for {student.name}")
+                    logger.info(f"Mess absence email sent for {student_name}")
                 else:
-                    logger.warning(f"Failed to send mess absence email for {student.name}")
+                    logger.warning(f"Failed to send mess absence email for {student_name}")
             else:
                 logger.info("Absence email notifications are disabled in settings")
                 

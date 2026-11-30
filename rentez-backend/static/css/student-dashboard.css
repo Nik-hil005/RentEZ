@@ -8,14 +8,14 @@
 
 body {
     font-family: 'Arial', sans-serif;
-    background-color: #f5f7fa;
+    background-color: #EEF0F3;
     line-height: 1.6;
 }
 
 /* Top Navigation */
 .top-nav {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    background: #F4F5F7;
+    color: #1F2937;
     padding: 1rem 2rem;
     display: flex;
     justify-content: space-between;
@@ -73,7 +73,7 @@ body {
     position: absolute;
     top: 100%;
     right: 0;
-    background: white;
+    background: #F4F5F7;
     color: #333;
     border-radius: 8px;
     box-shadow: 0 5px 20px rgba(0,0,0,0.15);
@@ -93,7 +93,7 @@ body {
 }
 
 .notification-header a {
-    color: #667eea;
+    color: #18181B;
     text-decoration: none;
     font-size: 0.9rem;
 }
@@ -134,7 +134,7 @@ body {
 /* Sidebar */
 .sidebar {
     width: 250px;
-    background: white;
+    background: #F4F5F7;
     box-shadow: 2px 0 5px rgba(0,0,0,0.1);
     padding: 2rem 0;
 }
@@ -151,13 +151,13 @@ body {
 
 .sidebar-menu .menu-item:hover {
     background-color: #f8f9fa;
-    border-left-color: #667eea;
+    border-left-color: #18181B;
 }
 
 .sidebar-menu .menu-item.active {
-    background-color: #e8f0fe;
-    border-left-color: #667eea;
-    color: #667eea;
+    background-color: #EAEDF1;
+    border-left-color: #18181B;
+    color: #18181B;
     font-weight: 500;
 }
 
@@ -199,7 +199,7 @@ body {
 
 /* Profile Section */
 .profile-card {
-    background: white;
+    background: #F4F5F7;
     border-radius: 12px;
     padding: 2rem;
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
@@ -228,8 +228,8 @@ body {
 }
 
 .edit-btn {
-    background: #667eea;
-    color: white;
+    background: #F4F5F7;
+    color: #1F2937;
     border: none;
     padding: 0.8rem 1.5rem;
     border-radius: 6px;
@@ -241,7 +241,7 @@ body {
 }
 
 .edit-btn:hover {
-    background: #5a6fd8;
+    background: #F4F5F7;
     transform: translateY(-1px);
 }
 
@@ -258,7 +258,7 @@ body {
 }
 
 .summary-card {
-    background: white;
+    background: #F4F5F7;
     padding: 1.5rem;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
@@ -309,9 +309,9 @@ body {
 }
 
 .toggle-btn.active {
-    background: #667eea;
-    color: white;
-    border-color: #667eea;
+    background: #F4F5F7;
+    color: #1F2937;
+    border-color: #18181B;
 }
 
 .toggle-btn:first-child {
@@ -329,8 +329,8 @@ body {
 }
 
 .new-request-btn {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    background: #F4F5F7;
+    color: #1F2937;
     border: none;
     padding: 0.8rem 1.2rem;
     border-radius: 6px;
@@ -343,7 +343,7 @@ body {
 
 .new-request-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    box-shadow: 0 4px 15px rgba(24, 24, 27, 0.3);
 }
 
 .requests-filter {
@@ -364,11 +364,11 @@ body {
 }
 
 .request-item {
-    background: white;
+    background: #F4F5F7;
     padding: 1.5rem;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    border-left: 4px solid #667eea;
+    border-left: 4px solid #18181B;
 }
 
 .request-header {
@@ -468,7 +468,7 @@ body {
 }
 
 .fee-breakdown {
-    background: white;
+    background: #F4F5F7;
     padding: 1.5rem;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
@@ -500,7 +500,7 @@ body {
 }
 
 .payment-history {
-    background: white;
+    background: #F4F5F7;
     padding: 1.5rem;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
@@ -525,8 +525,8 @@ body {
 }
 
 .download-btn {
-    background: #667eea;
-    color: white;
+    background: #F4F5F7;
+    color: #1F2937;
     border: none;
     padding: 0.4rem 0.8rem;
     border-radius: 4px;
@@ -535,7 +535,7 @@ body {
 }
 
 .download-btn:hover {
-    background: #5a6fd8;
+    background: #F4F5F7;
 }
 
 /* Notifications Section */
@@ -545,11 +545,11 @@ body {
 }
 
 .notification-item {
-    background: white;
+    background: #F4F5F7;
     padding: 1.5rem;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    border-left: 4px solid #667eea;
+    border-left: 4px solid #18181B;
 }
 
 .notification-header {
@@ -588,7 +588,7 @@ body {
 }
 
 .modal-content {
-    background-color: white;
+    background-color: #F4F5F7;
     margin: 5% auto;
     border-radius: 12px;
     width: 90%;
@@ -713,8 +713,8 @@ body {
 }
 
 .form-actions button[type="submit"] {
-    background: #667eea;
-    color: white;
+    background: #F4F5F7;
+    color: #1F2937;
 }
 
 .form-actions button:hover {
@@ -817,7 +817,7 @@ body {
 
     .sidebar-menu .menu-item.active {
         border-left: none;
-        border-bottom-color: #667eea;
+        border-bottom-color: #18181B;
     }
 
     .main-content {

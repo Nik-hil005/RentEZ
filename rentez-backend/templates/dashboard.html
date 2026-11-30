@@ -23,11 +23,9 @@
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe, #43e97b, #38f9d7);
-    background-size: 400% 400%;
-    background-attachment: fixed;
-    animation: gradientShift 15s ease infinite;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: #EEF0F3;
+    color: #18181B;
     min-height: 100vh;
     position: relative;
     overflow-x: hidden;
@@ -52,22 +50,7 @@ body {
 }
 
 /* Floating Orbs Background */
-body::before {
-    content: '';
-    position: fixed;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: 
-        radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.4), transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(252, 70, 107, 0.4), transparent 50%),
-        radial-gradient(circle at 40% 20%, rgba(99, 179, 237, 0.4), transparent 50%),
-        radial-gradient(circle at 60% 60%, rgba(240, 147, 251, 0.3), transparent 50%);
-    animation: floatOrbs 20s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 0;
-}
+body::before { display: none; }
 
 @keyframes floatOrbs {
     0%, 100% {
@@ -82,28 +65,7 @@ body::before {
 }
 
 /* Sparkle Effect */
-body::after {
-    content: '';
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    background-image: 
-        radial-gradient(3px 3px at 20% 30%, white, transparent),
-        radial-gradient(2px 2px at 60% 70%, white, transparent),
-        radial-gradient(2px 2px at 50% 50%, white, transparent),
-        radial-gradient(1px 1px at 80% 10%, white, transparent),
-        radial-gradient(3px 3px at 90% 60%, white, transparent),
-        radial-gradient(2px 2px at 33% 85%, white, transparent),
-        radial-gradient(1px 1px at 75% 45%, white, transparent),
-        radial-gradient(2px 2px at 10% 90%, white, transparent);
-    background-size: 300% 300%;
-    animation: sparkle 10s linear infinite;
-    pointer-events: none;
-    opacity: 0.7;
-    z-index: 0;
-}
+body::after { display: none; }
 
 @keyframes sparkle {
     0% {
@@ -126,20 +88,15 @@ body::after {
 /* Sidebar Styles */
 .sidebar {
     width: 280px;
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border-right: 1px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 
-        2px 0 32px rgba(31, 38, 135, 0.37),
-        inset -1px 0 0 rgba(255, 255, 255, 0.5);
+    background: #F4F5F7;
+    border-right: 1px solid #DCE0E6;
+    box-shadow: 1px 0 3px rgba(16, 24, 40, 0.04);
     display: flex;
     flex-direction: column;
     position: fixed;
     height: 100vh;
     overflow-y: auto;
     z-index: 1000;
-    animation: slideInLeft 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes slideInLeft {
@@ -171,32 +128,16 @@ body::after {
 }
 
 .sidebar-header {
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
-    backdrop-filter: blur(10px);
-    color: white;
-    padding: 30px 20px;
+    background: #F4F5F7;
+    color: #18181B;
+    border-bottom: 1px solid #DCE0E6;
+    padding: 26px 20px;
     text-align: center;
     position: relative;
-    overflow: hidden;
     z-index: 2;
 }
 
-.sidebar-header::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: repeating-linear-gradient(
-        45deg,
-        transparent,
-        transparent 10px,
-        rgba(255, 255, 255, 0.08) 10px,
-        rgba(255, 255, 255, 0.08) 20px
-    );
-    animation: movePattern 20s linear infinite;
-}
+.sidebar-header::before { display: none; }
 
 @keyframes movePattern {
     0% {
@@ -207,21 +148,7 @@ body::after {
     }
 }
 
-.sidebar-header::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-        120deg,
-        transparent,
-        rgba(255, 255, 255, 0.2),
-        transparent
-    );
-    animation: shimmer 4s infinite;
-}
+.sidebar-header::after { display: none; }
 
 @keyframes shimmer {
     0% {
@@ -233,17 +160,13 @@ body::after {
 }
 
 .sidebar-header h1 {
-    font-size: 2rem;
-    font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #18181B;
+    margin-bottom: 6px;
     position: relative;
     z-index: 2;
-    text-shadow: 
-        0 0 10px rgba(255, 255, 255, 0.6),
-        0 0 20px rgba(255, 255, 255, 0.4),
-        2px 2px 5px rgba(0, 0, 0, 0.3);
-    animation: glowPulse 3s ease-in-out infinite;
 }
 
 @keyframes glowPulse {
@@ -262,37 +185,37 @@ body::after {
 }
 
 .sidebar-header p {
-    font-size: 0.95rem;
-    opacity: 0.98;
+    font-size: 0.9rem;
+    color: #667085;
     position: relative;
     z-index: 2;
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 
 .user-info {
     padding: 25px 20px;
-    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    border-bottom: 1px solid rgba(24, 24, 27, 0.25);
     text-align: center;
     position: relative;
     z-index: 2;
-    background: rgba(255, 255, 255, 0.05);
+    background: #F1F3F6;
 }
 
 .user-avatar {
     width: 70px;
     height: 70px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #F4F5F7;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 15px;
-    color: white;
+    color: #1F2937;
+    border: 1px solid #DCE0E6;
     font-size: 1.8rem;
     font-weight: 700;
     box-shadow: 
-        0 8px 20px rgba(102, 126, 234, 0.4),
+        0 8px 20px rgba(24, 24, 27, 0.4),
         inset 0 2px 4px rgba(255, 255, 255, 0.3);
     border: 3px solid rgba(255, 255, 255, 0.5);
     transition: all 0.3s ease;
@@ -302,12 +225,12 @@ body::after {
 @keyframes avatarPulse {
     0%, 100% {
         box-shadow: 
-            0 8px 20px rgba(102, 126, 234, 0.4),
+            0 8px 20px rgba(24, 24, 27, 0.4),
             inset 0 2px 4px rgba(255, 255, 255, 0.3);
     }
     50% {
         box-shadow: 
-            0 8px 25px rgba(102, 126, 234, 0.6),
+            0 8px 25px rgba(24, 24, 27, 0.6),
             inset 0 2px 4px rgba(255, 255, 255, 0.4);
     }
 }
@@ -315,22 +238,20 @@ body::after {
 .user-avatar:hover {
     transform: scale(1.1) rotate(5deg);
     box-shadow: 
-        0 12px 30px rgba(102, 126, 234, 0.6),
+        0 12px 30px rgba(24, 24, 27, 0.6),
         inset 0 2px 4px rgba(255, 255, 255, 0.4);
 }
 
 .user-name {
     font-weight: 700;
-    color: #fff;
+    color: #18181B;
     margin-bottom: 5px;
     font-size: 1.1rem;
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .user-id {
-    color: rgba(255, 255, 255, 0.8);
+    color: #667085;
     font-size: 0.9rem;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .status-badge {
@@ -390,7 +311,7 @@ body::after {
     top: 0;
     height: 100%;
     width: 0;
-    background: linear-gradient(90deg, rgba(102, 126, 234, 0.2), transparent);
+    background: #EAEDF1, transparent);
     transition: width 0.3s ease;
     z-index: 0;
 }
@@ -400,16 +321,16 @@ body::after {
 }
 
 .menu-item:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(24, 24, 27, 0.14);
     transform: translateX(5px);
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+    box-shadow: 0 4px 15px rgba(24, 24, 27, 0.15);
 }
 
 .menu-item.active {
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
+    background: #EAEDF1 0%, #EAEDF1 100%);
     backdrop-filter: blur(10px);
     box-shadow: 
-        0 8px 20px rgba(102, 126, 234, 0.4),
+        0 8px 20px rgba(24, 24, 27, 0.4),
         inset 0 1px 0 rgba(255, 255, 255, 0.3);
     transform: translateX(8px);
 }
@@ -427,7 +348,8 @@ body::after {
 }
 
 .menu-item.active .menu-link {
-    color: white;
+    color: #1F2937;
+    font-weight: 700;
 }
 
 .menu-link {
@@ -435,12 +357,11 @@ body::after {
     align-items: center;
     padding: 16px 20px;
     text-decoration: none;
-    color: rgba(255, 255, 255, 0.9);
+    color: #18181B;
     transition: all 0.3s ease;
     font-weight: 600;
     position: relative;
     z-index: 1;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .menu-link i {
@@ -451,48 +372,40 @@ body::after {
 }
 
 .logout-btn {
-    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
-    color: white;
-    border: none;
-    padding: 14px 24px;
-    margin: 20px;
-    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    text-decoration: none;
+    background: #DC2626;
+    color: #FFFFFF;
+    border: 1px solid #B91C1C;
+    padding: 12px 20px;
+    margin: 16px 20px 20px;
+    border-radius: 10px;
     cursor: pointer;
-    font-weight: 700;
-    font-size: 1rem;
-    letter-spacing: 1px;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 
-        0 8px 20px rgba(231, 76, 60, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
     position: relative;
+    z-index: 2;
     overflow: hidden;
 }
 
 .logout-btn::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.3);
-    transform: translate(-50%, -50%);
-    transition: width 0.6s, height 0.6s;
-}
-
-.logout-btn:hover::before {
-    width: 300px;
-    height: 300px;
+    display: none;
+    pointer-events: none;
 }
 
 .logout-btn:hover {
-    background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
-    transform: translateY(-3px);
-    box-shadow: 
-        0 12px 30px rgba(231, 76, 60, 0.6),
-        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    background: #B91C1C;
+    color: #FFFFFF;
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
 }
 
 .logout-btn:active {
@@ -504,39 +417,23 @@ body::after {
         .main-content {
             flex: 1;
             margin-left: 280px;
-            padding: 30px;
-            background: rgba(255, 255, 255, 0.1);
+            padding: 32px;
+            background: #EEF0F3;
             min-height: 100vh;
         }
 
 .content-section {
     display: none;
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 25px;
-    padding: 40px;
-    box-shadow: 
-        0 8px 32px 0 rgba(31, 38, 135, 0.37),
-        0 20px 60px rgba(0, 0, 0, 0.3),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+    background: #F4F5F7;
+    border: 1px solid #DCE0E6;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
     margin-bottom: 30px;
     position: relative;
 }
 
-.content-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    animation: slideLight 3s infinite;
-    z-index: 1;
-    pointer-events: none;
-}
+.content-section::before { display: none; }
 
 @keyframes slideLight {
     0% {
@@ -597,7 +494,7 @@ body::after {
         }
 
         .section-title i {
-            color: #667eea;
+            color: #18181B;
         }
 
         /* Notification Bell */
@@ -605,7 +502,7 @@ body::after {
             position: fixed;
             top: 20px;
             right: 20px;
-            background: white;
+            background: #F4F5F7;
             border: none;
             border-radius: 50%;
             width: 50px;
@@ -615,7 +512,7 @@ body::after {
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #667eea;
+            color: #18181B;
             font-size: 1.2rem;
             z-index: 1001;
         }
@@ -639,7 +536,7 @@ body::after {
             position: fixed;
             top: 75px;
             right: 20px;
-            background: white;
+            background: #F4F5F7;
             border-radius: 10px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
             width: 320px;
@@ -664,12 +561,12 @@ body::after {
         }
 
         .notification-item:hover {
-            background: #f8f9ff;
+            background: #F4F5F7;
         }
 
         .notification-item.unread {
-            background: #f8f9ff;
-            border-left: 3px solid #667eea;
+            background: #F4F5F7;
+            border-left: 3px solid #18181B;
         }
 
         .notification-title {
@@ -691,8 +588,9 @@ body::after {
 
         /* Profile Section */
         .profile-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: #EAEDF1;
+            color: #1F2937;
+            border: 1px solid #DCE0E6;
             border-radius: 15px;
             padding: 30px;
             margin-bottom: 25px;
@@ -706,7 +604,9 @@ body::after {
         }
 
         .info-group {
-            background: rgba(255, 255, 255, 0.1);
+            background: #F4F5F7;
+            border: 1px solid #DCE0E6;
+            color: #1F2937;
             padding: 20px;
             border-radius: 10px;
         }
@@ -723,9 +623,9 @@ body::after {
         }
 
         .edit-profile-btn {
-            background: white;
-            color: #667eea;
-            border: none;
+            background: #F4F5F7;
+            color: #1F2937;
+            border: 1px solid #D5D9E0;
             padding: 10px 25px;
             border-radius: 25px;
             font-weight: 600;
@@ -740,7 +640,9 @@ body::after {
 
         /* Room highlight */
         .room-highlight {
-            background: rgba(255, 255, 255, 0.2);
+            background: #F4F5F7;
+            border: 1px solid #D5D9E0;
+            color: #1F2937;
             border-radius: 10px;
             padding: 15px;
             text-align: center;
@@ -758,18 +660,18 @@ body::after {
         }
 
         .stat-card {
-            background: white;
+            background: #F4F5F7;
             border-radius: 12px;
             padding: 25px;
             text-align: center;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            border-left: 4px solid #667eea;
+            border-left: 4px solid #18181B;
         }
 
         .stat-number {
             font-size: 2rem;
             font-weight: bold;
-            color: #667eea;
+            color: #18181B;
             margin-bottom: 5px;
         }
 
@@ -801,8 +703,8 @@ body::after {
 
         .form-control:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #18181B;
+            box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.1);
         }
 
         .btn {
@@ -818,13 +720,15 @@ body::after {
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: #EAEDF1;
+            color: #1F2937;
+            border: 1px solid #D1D5DB;
         }
 
         .btn-primary:hover {
+            background: #E2E5EA;
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 4px 12px rgba(16, 24, 40, 0.12);
         }
 
         .btn-secondary {
@@ -1096,19 +1000,19 @@ body::after {
 .modal-content input:hover,
 .modal-content select:hover,
 .modal-content textarea:hover {
-    border-color: rgba(102, 126, 234, 0.6);
+    border-color: rgba(24, 24, 27, 0.6);
     background: rgba(255, 255, 255, 0.95);
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+    box-shadow: 0 5px 15px rgba(24, 24, 27, 0.2);
 }
 
 .modal-content input:focus,
 .modal-content select:focus,
 .modal-content textarea:focus {
     outline: none;
-    border-color: #667eea;
-    background: white;
-    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+    border-color: #18181B;
+    background: #F4F5F7;
+    box-shadow: 0 0 0 4px rgba(24, 24, 27, 0.15);
     transform: translateY(-2px);
 }
 
@@ -1122,9 +1026,9 @@ body::after {
 }
 
 .modal-content button[type="submit"] {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background: #F4F5F7;
     background-size: 200% 200%;
-    color: white;
+    color: #1F2937;
     padding: 14px 28px;
     border: none;
     border-radius: 12px;
@@ -1132,7 +1036,7 @@ body::after {
     font-weight: 700;
     cursor: pointer;
     transition: all 0.4s ease;
-    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 8px 20px rgba(24, 24, 27, 0.4);
     letter-spacing: 1px;
     width: 100%;
     margin-top: 10px;
@@ -1141,7 +1045,7 @@ body::after {
 .modal-content button[type="submit"]:hover {
     background-position: 100% 0;
     transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(102, 126, 234, 0.6);
+    box-shadow: 0 12px 30px rgba(24, 24, 27, 0.6);
 }
 
 .modal-content button[type="submit"]:active {
@@ -1171,9 +1075,9 @@ body::after {
         }
 
         .toggle-btn.active {
-            background: white;
+            background: #F4F5F7;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            color: #667eea;
+            color: #18181B;
         }
 
         /* Responsive Design */
@@ -1239,7 +1143,7 @@ body::after {
 
             .nav-item.active {
                 border-left: none !important;
-                border-bottom-color: #667eea;
+                border-bottom-color: #18181B;
             }
 
             .nav-item span {
@@ -1366,7 +1270,7 @@ body::after {
             width: 40px;
             height: 40px;
             border: 3px solid #f3f3f3;
-            border-top: 3px solid #667eea;
+            border-top: 3px solid #18181B;
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
@@ -1388,7 +1292,7 @@ body::after {
             padding: 8px 12px;
             border: 2px solid #e1e5e9;
             border-radius: 6px;
-            background: white;
+            background: #F4F5F7;
         }
 
         /* Request Items */
@@ -1397,7 +1301,7 @@ body::after {
             border-radius: 10px;
             padding: 20px;
             margin-bottom: 15px;
-            border-left: 4px solid #667eea;
+            border-left: 4px solid #18181B;
         }
 
         .request-header {
@@ -1425,7 +1329,7 @@ body::after {
         ========================================================== */
 
         .request-card-beautiful {
-            background: #ffffff;
+            background: #F4F5F7;
             border: 1px solid #e0e6ed;
             border-radius: 12px;
             margin-bottom: 20px;
@@ -1450,12 +1354,12 @@ body::after {
         .request-type-icon {
             width: 50px;
             height: 50px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #F4F5F7;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+            color: #1F2937;
             font-size: 20px;
             margin-right: 15px;
             flex-shrink: 0;
@@ -1549,7 +1453,7 @@ body::after {
             font-weight: 600;
         }
         .request-card-beautiful {
-            background: white;
+            background: #F4F5F7;
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 20px;
@@ -1714,7 +1618,7 @@ body::after {
             font-size: 14px;
             line-height: 1.5;
             margin: 0;
-            background: white;
+            background: #F4F5F7;
             padding: 12px;
             border-radius: 6px;
             border: 1px solid #bbdefb;
@@ -2013,12 +1917,13 @@ body::after {
 
         /* Fees Section Enhanced Styles */
         .fee-overview-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 25px;
-            border-radius: 15px;
+            background: #EAEDF1;
+            color: #18181B;
+            border: 1px solid #DCE0E6;
+            padding: 24px;
+            border-radius: 16px;
             margin-bottom: 30px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
         }
 
         .fee-overview-header {
@@ -2057,11 +1962,11 @@ body::after {
 /* Cards: stronger contrast + subtle border */
 .student-room-info,
 .current-fee-status {
-  background: linear-gradient(180deg, rgba(18,20,56,0.55), rgba(18,20,56,0.42));
+  background: linear-gradient(180deg, #FFFFFF, #EEF0F3);
   border: 1px solid rgba(255,255,255,0.16);
   border-radius: 14px;
   padding: 18px 20px;
-  color: #f3f5ff;              /* readable text on dark bg */
+  color: #18181B;
   box-shadow: 0 10px 24px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.06);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -2073,23 +1978,22 @@ body::after {
   margin: 0 0 14px 0;
   font-size: 1.06rem;
   font-weight: 600;
-  color: #ffffff;
-  opacity: 0.98;
+  color: #18181B;
   text-align: center;
   letter-spacing: 0.2px;
-  text-shadow: 0 1px 0 rgba(0,0,0,0.25);
+  text-shadow: none;
 }
 
 /* Optional: content text and muted labels inside cards */
 .student-room-info .detail-label,
 .current-fee-status .detail-label {
-  color: #cfd5ff;
+  color: #667085;
   opacity: 0.9;
 }
 
 .student-room-info .detail-value,
 .current-fee-status .detail-value {
-  color: #ffffff;
+  color: #1F2937;
   font-weight: 600;
 }
 
@@ -2105,7 +2009,7 @@ body::after {
 /* Light theme toggle (optional): use when background is already dark) */
 .dark-surface .student-room-info,
 .dark-surface .current-fee-status {
-  background: rgba(10,12,40,0.55);
+  background: #F4F5F7;
 }
 
 
@@ -2163,7 +2067,7 @@ body::after {
         }
 
         .fee-stat-card {
-            background: white;
+            background: #F4F5F7;
             padding: 25px;
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
@@ -2231,7 +2135,7 @@ body::after {
         }
 
         .adjustment-card {
-            background: white;
+            background: #F4F5F7;
             border-radius: 12px;
             padding: 20px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
@@ -2287,7 +2191,7 @@ body::after {
 
         /* Payment History */
         .payment-history-section {
-            background: white;
+            background: #F4F5F7;
             border-radius: 12px;
             padding: 25px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
@@ -2376,7 +2280,7 @@ body::after {
         }
 
         .payment-modal-content {
-            background: white;
+            background: #F4F5F7;
             border-radius: 15px;
             max-width: 950px;
             width: 100%;
@@ -2417,27 +2321,25 @@ body::after {
             padding: 25px;
         }
 
-/* Glass card container */
+/* Card container */
 .payment-breakdown {
-  background: linear-gradient(180deg, rgba(18,20,56,0.55), rgba(18,20,56,0.42));
-  border: 1px solid rgba(255,255,255,0.16);
+  background: #F4F5F7;
+  border: 1px solid #DCE0E6;
   border-radius: 14px;
   padding: 16px 18px;
   margin-bottom: 22px;
-  color: #f3f5ff;
-  box-shadow: 0 10px 24px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.06);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  color: #1F2937;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
 }
 
 /* Title */
 .payment-breakdown h4 {
   margin: 0 0 12px 0;
-  color: #ffffff;
+  color: #1F2937;
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.2px;
-  text-shadow: 0 1px 0 rgba(0,0,0,0.25);
+  text-shadow: none;
 }
 
 /* Rows */
@@ -2446,10 +2348,10 @@ body::after {
   justify-content: space-between;
   align-items: center;
   padding: 10px 12px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
+  background: #EAEDF1;
+  border: 1px solid #DCE0E6;
   border-radius: 10px;
-  color: #eef1ff;
+  color: #1F2937;
 }
 
 .breakdown-item + .breakdown-item {
@@ -2458,7 +2360,7 @@ body::after {
 
 /* Rebate styling if present */
 .breakdown-item.adjustment .rebate-text {
-  color: #92ffbe;
+  color: #15803D;
   font-weight: 600;
 }
 
@@ -2469,13 +2371,12 @@ body::after {
   align-items: center;
   margin-top: 12px;
   padding: 12px 14px;
-  background: rgba(0, 240, 160, 0.14);
-  border: 1px solid rgba(0, 240, 160, 0.32);
+  background: #ECFDF3;
+  border: 1px solid #BBF7D0;
   border-radius: 10px;
-  color: #eafff7;
+  color: #14532D;
   font-weight: 700;
   font-size: 1.06rem;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
 }
 
 /* Numeric values readable and aligned */
@@ -2483,14 +2384,14 @@ body::after {
 #paymentMessFee,
 #paymentRebate,
 #paymentTotalAmount {
-  color: #ffffff;
+  color: #1F2937;
   font-variant-numeric: tabular-nums;
 }
 
 /* If any inline muted rgba text exists, force readability */
 .payment-breakdown [style*="rgba(255,255,255,0.7)"],
 .payment-breakdown [style*="rgba(255, 255, 255, 0.7)"] {
-  color: #e6e9ff !important;
+  color: #4B5563 !important;
 }
 
 /* Optional subtle divider under title */
@@ -2537,7 +2438,7 @@ body::after {
             border-radius: 10px;
             text-align: center;
             transition: all 0.3s ease;
-            background: white;
+            background: #F4F5F7;
         }
 
         .payment-method-option input:checked + .method-card {
@@ -2635,22 +2536,22 @@ body::after {
         
 /* Base tokens */
 :root {
-  --card-fg: #f3f5ff;
-  --card-fg-muted: #cfd5ff;
-  --card-border: rgba(255,255,255,0.16);
-  --card-shadow: 0 10px 24px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.06);
+  --card-fg: #18181B;
+  --card-fg-muted: #667085;
+  --card-border: #DCE0E6;
+  --card-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
 
   /* Semantic accents */
-  --accent-info:  #9fe8ff;
-  --accent-ok:    #9affb9;
-  --accent-warn:  #ffe07a;
-  --accent-bad:   #ff9ba3;
+  --accent-info:  #0369A1;
+  --accent-ok:    #15803D;
+  --accent-warn:  #B45309;
+  --accent-bad:   #B91C1C;
 
   /* Theme surface (default Indigo) */
-  --surface-1: rgba(18,20,56,0.55);
-  --surface-2: rgba(18,20,56,0.42);
-  --highlight-1: rgba(106,90,205,0.55);
-  --highlight-2: rgba(80,60,170,0.55);
+  --surface-1: #FFFFFF;
+  --surface-2: #EEF0F3;
+  --highlight-1: rgba(24, 24, 27, 0.65);
+  --highlight-2: rgba(24, 24, 27, 0.65);
 }
 
 /* Theme: Teal */
@@ -2667,11 +2568,11 @@ body::after {
 
 /* Theme: Rose */
 .theme-rose {
-  --surface-1: rgba(60, 16, 36, 0.60);
-  --surface-2: rgba(60, 16, 36, 0.44);
-  --highlight-1: rgba(210, 40, 110, 0.55);
-  --highlight-2: rgba(160, 20, 90, 0.55);
-  --accent-info: #ffd2ec;
+  --surface-1: rgba(92, 58, 38, 0.60);
+  --surface-2: rgba(92, 58, 38, 0.44);
+  --highlight-1: rgba(176, 116, 72, 0.55);
+  --highlight-2: rgba(138, 86, 50, 0.55);
+  --accent-info: #EAEDF1;
   --accent-ok:   #b8ffc9;
   --accent-warn: #ffe3a1;
   --accent-bad:  #ff9fb1;
@@ -2695,16 +2596,16 @@ body::after {
 .student-room-info h4,
 .current-fee-status h4,
 .fee-calculation-breakdown h5 {
-  color: #ffffff;
+  color: #18181B;
   font-weight: 600;
   letter-spacing: 0.2px;
   margin: 0 0 10px 0;
-  text-shadow: 0 1px 0 rgba(0,0,0,0.25);
+  text-shadow: none;
 }
 
 /* Labels and values */
 .detail-label { color: var(--card-fg-muted); opacity: 0.95; }
-.detail-value { color: #ffffff; font-weight: 600; }
+.detail-value { color: #18181B; font-weight: 600; }
 
 /* Final total highlight */
 #finalTotalCalculation {
@@ -2721,7 +2622,7 @@ body::after {
 .fee-calculation-breakdown [style*="color: #17a2b8"] { color: var(--accent-info) !important; }
 .fee-calculation-breakdown [style*="color: #dc3545"] { color: var(--accent-bad) !important; }
 .fee-calculation-breakdown [style*="color: #ffc107"] { color: var(--accent-warn) !important; }
-.fee-calculation-breakdown [style*="rgba(255,255,255,0.7)"] { color: #e6e9ff !important; }
+.fee-calculation-breakdown [style*="rgba(255,255,255,0.7)"] { color: #4B5563 !important; }
 
 
         .calculation-steps {
@@ -2749,15 +2650,14 @@ body::after {
         }
 
         .detail-label {
-            opacity: 0.8;
             font-size: 0.95rem;
-            color: rgba(255,255,255,0.8);
+            color: #4B5563;
         }
 
         .detail-value {
             font-weight: 600;
             font-size: 1rem;
-            color: white;
+            color: #1F2937;
             text-align: right;
         }
 
@@ -2773,8 +2673,8 @@ body::after {
         }
          /* ✅ NEW: Payment Gateway Redirect Button Style */
         .btn-pay-redirect {
-            background: linear-gradient(135deg, #4f46e5, #7c3aed);
-            color: white;
+            background: #F4F5F7;
+            color: #1F2937;
             border: none;
             border-radius: 12px;
             padding: 15px 25px;
@@ -2792,7 +2692,7 @@ body::after {
 
         .btn-pay-redirect:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+            box-shadow: 0 10px 25px rgba(24, 24, 27, 0.3);
             color: white;
             text-decoration: none;
         }
@@ -2830,8 +2730,8 @@ body::after {
 
         /* ✅ NEW: Payment Gateway Modal Enhancement */
         .payment-gateway-info {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: #F4F5F7;
+            color: #1F2937;
             padding: 15px;
             border-radius: 8px;
             margin: 15px 0;
@@ -3279,7 +3179,7 @@ body::after {
 
             <!-- ✅ UPDATED MODAL FORM WITH CSRF TOKEN -->
             <div id="requestModal" style="display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8);">
-                <div style="background: white; width: 90%; max-width: 600px; margin: 5% auto; padding: 30px; border-radius: 15px; box-shadow: 0 10px 50px rgba(0,0,0,0.3); max-height: 80vh; overflow-y: auto;">
+                <div style="background: #F4F5F7; width: 90%; max-width: 600px; margin: 5% auto; padding: 30px; border-radius: 15px; box-shadow: 0 10px 50px rgba(0,0,0,0.3); max-height: 80vh; overflow-y: auto;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #f0f0f0; padding-bottom: 15px;">
                         <h2 id="modalTitle" style="margin: 0; color: #333;">📝 New Request</h2>
                         <button onclick="closeRequestModal()" style="background: #ff4757; color: white; border: none; padding: 8px 15px; border-radius: 50%; cursor: pointer; font-size: 18px; width: 40px; height: 40px;">✕</button>
@@ -3476,52 +3376,6 @@ body::after {
             }            
             </script>
         </div>
-
-            
-
-            <!-- ✅ UPDATED MODAL FORM WITH CSRF TOKEN -->
-            <div id="requestModal" style="display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8);">
-                <div style="background: white; width: 90%; max-width: 600px; margin: 5% auto; padding: 30px; border-radius: 15px; box-shadow: 0 10px 50px rgba(0,0,0,0.3); max-height: 80vh; overflow-y: auto;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #f0f0f0; padding-bottom: 15px;">
-                        <h2 id="modalTitle" style="margin: 0; color: #333;">📝 New Request</h2>
-                        <button onclick="closeRequestModal()" style="background: #ff4757; color: white; border: none; padding: 8px 15px; border-radius: 50%; cursor: pointer; font-size: 18px; width: 40px; height: 40px;">✕</button>
-                    </div>
-                    
-                    <form id="requestForm" onsubmit="submitRequest(event)">
-                        <!-- ✅ CSRF TOKEN ADDED -->
-                        {% csrf_token %}
-                        <input type="hidden" id="requestType" name="request_type">
-                        
-                        <div style="margin-bottom: 20px;">
-                            <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #555;">📝 Title *</label>
-                            <input type="text" name="title" required style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; box-sizing: border-box;">
-                        </div>
-                        
-                        <div style="margin-bottom: 20px;">
-                            <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #555;">📄 Description *</label>
-                            <textarea name="description" required style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; height: 100px; resize: vertical; box-sizing: border-box;"></textarea>
-                        </div>
-                        
-                        <!-- Dynamic Fields Based on Request Type -->
-                        <div id="dynamicFields"></div>
-                        
-                        <div style="margin-bottom: 20px;">
-                            <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #555;">⭐ Priority</label>
-                            <select name="priority" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; box-sizing: border-box;">
-                                <option value="low">Low Priority</option>
-                                <option value="medium" selected>Medium Priority</option>
-                                <option value="high">High Priority</option>
-                                <option value="urgent">Urgent Priority</option>
-                            </select>
-                        </div>
-                        
-                        <div style="display: flex; justify-content: space-between; margin-top: 30px; gap: 15px;">
-                            <button type="button" onclick="closeRequestModal()" style="flex: 1; background: #6c757d; color: white; padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold;">Cancel</button>
-                            <button type="submit" style="flex: 2; background: #007bff; color: white; padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold;">Submit Request</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
             
 
             <!-- Fees Section -->
@@ -3612,7 +3466,7 @@ body::after {
                                 ➕ Triple Room: +₹500 | Subtotal: ₹2,500
                             </div>
                         {% else %}
-                            <div style="color: rgba(255,255,255,0.7);  font-weight: 900; margin: 6px 0; padding: 4px 8px; font-size: 1.1rem;">
+                            <div style="color: #4B5563;  font-weight: 900; margin: 6px 0; padding: 4px 8px; font-size: 1.1rem;">
                                 ➖ 4 Seater: ₹0 increment | Subtotal: ₹2,000
                             </div>
                         {% endif %}
@@ -3623,7 +3477,7 @@ body::after {
                                 ➕ A/C: +₹1,000 | Final Hostel Fee: ₹{{ hostel_fee }}
                             </div>
                         {% else %}
-                            <div style="color: rgba(255,255,255,0.7); font-weight: 900; margin: 6px 0; padding: 4px 8px; font-size: 1.1rem;">
+                            <div style="color: #4B5563; font-weight: 900; margin: 6px 0; padding: 4px 8px; font-size: 1.1rem;">
                                 ➖ Non A/C: +₹0 | Final Hostel Fee: ₹{{ hostel_fee }}
                             </div>
                         {% endif %}
@@ -3662,7 +3516,7 @@ body::after {
                         {% endif %}
 
                         <!-- ✅ FINAL TOTAL CALCULATION -->
-                        <div id="finalTotalCalculation" style="font-weight: bold; color: #fff; background: rgba(106,90,205,0.4); padding: 15px; border: 2px solid #6a5acd; border-radius: 8px; margin: 15px 0; text-align: center; font-size: 1rem;">
+                        <div id="finalTotalCalculation" style="font-weight: bold; color: #fff; background: rgba(106,90,205,0.4); padding: 15px; border: 2px solid #18181B; border-radius: 8px; margin: 15px 0; text-align: center; font-size: 1rem;">
                             🏆 TOTAL MONTHLY FEE = Hostel Fee + Final Mess Fee<br>
                             <span id="totalCalculationText">
                                 ₹{{ hostel_fee }} + ₹{{ final_mess_fee }} = <strong>₹{{ total_monthly_fee }}</strong>
@@ -4330,11 +4184,11 @@ function validateAndSubmit() {
                 <!-- ✅ WARDEN NOTICE NOTIFICATIONS -->
                 {% if notices %}
                 <div style="margin-bottom: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
-                    <h3 style="color: #667eea; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    <h3 style="color: #18181B; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
                         <i class="fas fa-bullhorn"></i> 
                         Warden Notices
                         {% if unread_notices_count > 0 %}
-                            <span style="background: #667eea; color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem;">
+                            <span style="background: #F4F5F7; color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem;">
                                 {{ unread_notices_count }} New
                             </span>
                         {% endif %}
@@ -4384,7 +4238,7 @@ function validateAndSubmit() {
                     {% endfor %}
                 </div>
 
-                <h3 style="color: #667eea; margin-bottom: 15px;">
+                <h3 style="color: #18181B; margin-bottom: 15px;">
                     <i class="fas fa-calendar-x"></i> Attendance Alerts
                     {% if total_unread > 0 %}
                         <span style="background: #e74c3c; color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; margin-left: 10px;">
@@ -4415,7 +4269,7 @@ function validateAndSubmit() {
                 <br>
                 {% empty %}
                 <div style="text-align: center; padding: 40px;">
-                    <i class="fas fa-bell-slash" style="font-size: 3rem; color: #667eea;"></i>
+                    <i class="fas fa-bell-slash" style="font-size: 3rem; color: #18181B;"></i>
                     <p>No notifications yet</p>
                 </div>
                 {% endfor %}
@@ -5258,7 +5112,7 @@ function updateFeeCalculationSteps() {
         switch(step.type) {
             case 'base':
                 icon = '🏠';
-                style = 'font-weight: 600; color: rgba(255,255,255,0.95); margin: 6px 0; padding: 4px 8px;';
+                style = 'font-weight: 600; color: #1F2937; margin: 6px 0; padding: 4px 8px;';
                 break;
             case 'increment':
                 icon = '➕';
@@ -5270,7 +5124,7 @@ function updateFeeCalculationSteps() {
                 break;
             case 'no-change':
                 icon = '➖';
-                style = 'color: rgba(255,255,255,0.7); font-style: italic; margin: 6px 0; padding: 4px 8px;';
+                style = 'color: #4B5563; font-style: italic; margin: 6px 0; padding: 4px 8px;';
                 break;
             case 'final':
                 icon = '🎯';
@@ -5456,7 +5310,7 @@ console.log('💰 Server Fee Summary:', {
         o.id = 'paySuccessOverlay';
         o.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1999;';
         const card = document.createElement('div');
-        card.style.cssText = 'width:min(420px,92vw);background:#fff;border-radius:18px;padding:22px;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.25);';
+        card.style.cssText = 'width:min(420px,92vw);background:#F4F5F7;border-radius:18px;padding:22px;text-align:center;box-shadow:0 18px 60px rgba(0,0,0,.25);';
         const email = document.getElementById('studentEmail')?.value || '';
         const amount = document.getElementById('paymentTotalAmount')?.textContent || '';
         card.innerHTML = `
@@ -5465,8 +5319,8 @@ console.log('💰 Server Fee Summary:', {
           </div>
           <h3 style="margin:6px 0 6px;">Payment Successful</h3>
           <p style="color:#374151;margin:0 0 8px 0;">Receipt sent to <strong>${email}</strong></p>
-          <div style="font-weight:800;color:#4b2aad;font-size:22px;margin-bottom:14px;">₹${amount}</div>
-          <button id="payDoneBtn" style="width:100%;border:0;border-radius:999px;padding:12px 16px;font-weight:700;cursor:pointer;background:#111;color:#fff;">Done</button>
+          <div style="font-weight:800;color:#18181B;font-size:22px;margin-bottom:14px;">₹${amount}</div>
+          <button id="payDoneBtn" style="width:100%;border:0;border-radius:999px;padding:12px 16px;font-weight:700;cursor:pointer;background:#F4F5F7;color:#fff;">Done</button>
         `;
         o.appendChild(card);
         document.body.appendChild(o);
